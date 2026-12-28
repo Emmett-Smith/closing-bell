@@ -2,7 +2,7 @@
   const $ = (id) => document.getElementById(id),
     still = matchMedia("(prefers-reduced-motion: reduce)").matches,
     Q = new URLSearchParams(location.search),
-    HALF = 60; // the exchange starts publishing its own price at step 60 (3:55)
+    DAYLIST = ["2025-12-16", "2025-12-17", "2025-12-18", "2026-05-15", "2026-05-18", "2026-06-12"];
   const scene = new BellScene($("gl"));
   let D,
     at = 0, // seconds after 3:50
@@ -19,8 +19,16 @@
     for (let i = 0; i < v.length; i++) f[i] = v[i] === -32768 ? NaN : v[i] / 10;
     return f;
   }
-  function open(day) {
-    const d = DAYS[day];
+  // each day is about 850 KB, so it loads when picked
+  function open(day, then) {
+    const d = (window.DAYS || {})[day];
+    if (!d) {
+      const s = document.createElement("script");
+      s.src = `days/${day}.js`;
+      s.onload = () => open(day, then);
+      s.onerror = () => ($("what").textContent = "That day did not load. Try another.");
+      return document.head.append(s);
+    }
     D = d.un || (d.un = { ...d, now: unpack(d.now), near: unpack(d.near), model: unpack(d.model) });
     scene.load(D.size);
     buf = new Float32Array(D.n);
@@ -44,11 +52,13 @@
     labels();
     show();
     scene.jump();
+    then && then();
   }
   let buf;
   const END = 600,
     LAND = 606; // the auction itself takes a moment after 4:00
   function show() {
+    if (!D) return;
     const S = D.steps,
       t = Math.min(at, END) / 5,
       a = Math.floor(t),
@@ -73,7 +83,9 @@
       ? "Every stock is on its closing price"
       : isNaN(v)
         ? "The exchange says nothing about price until 3:55"
-        : "average miss per $10,000";
+        : who === "now"
+          ? "average miss per $10,000"
+          : `average miss per $10,000. Price right now: $${D.miss.now[a].toFixed(D.miss.now[a] < 10 ? 1 : 0)}`;
     $("scrub").value = Math.min(at, LAND);
     curve();
   }
@@ -83,9 +95,9 @@
     const c = $("curve"),
       W = c.width,
       H = c.height,
-      top = Math.max(...D.miss.now.filter((x) => !isNaN(x))) * 1.25,
+      top = Math.max(...D.miss.near.filter((x) => !isNaN(x))),
       X = (i) => 4 + ((W - 8) * i) / D.steps,
-      Y = (v) => H - 6 - ((H - 12) * Math.min(v, top * 1.02)) / top;
+      Y = (v) => H - 6 - (H - 12) * Math.sqrt(v / top); // square root, so the big early misses and the small late ones both fit
     K.clearRect(0, 0, W, H);
     for (const k of ["now", "near", "model"]) {
       K.beginPath();
@@ -167,24 +179,25 @@
     if (!b) return;
     who = b.dataset.v;
     for (const x of $("who").children) x.setAttribute("aria-pressed", x === b);
-    if (who === "near" && at < 300) at = 300;
+    if (who === "near" && at < 305) at = 305;
     show();
   };
-  for (const d of Object.keys(DAYS).sort()) {
+  for (const d of DAYLIST) {
     const n = new Date(d + "T12:00");
     $("day").add(new Option(n.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }), d));
   }
-  $("day").onchange = (e) => {
-    open(e.target.value);
-    at = 0;
-    play(true);
-  };
+  $("day").onchange = (e) =>
+    open(e.target.value, () => {
+      at = who === "near" ? 305 : 0;
+      play(true);
+    });
   addEventListener("resize", () => scene.size());
-  $("day").value = Q.get("day") || Object.keys(DAYS).sort().pop();
+  $("day").value = DAYLIST.includes(Q.get("day")) ? Q.get("day") : DAYLIST[0];
   open($("day").value);
   play(playing);
   let last = performance.now();
   function step(dt) {
+    if (!D) return;
     if (playing) {
       const was = at,
         slow = at > 540 && at < END ? 0.55 : 1; // the last minute is where it happens
@@ -195,7 +208,7 @@
         hold += dt;
         if (hold > 5 && !still) {
           hold = 0;
-          at = 0;
+          at = who === "near" ? 305 : 0;
         }
       }
     }
@@ -215,6 +228,7 @@
     seek(t, w) {
       auto = false;
       at = t;
+      if (!D) return;
       if (w) $("who").querySelector(`[data-v=${w}]`).click(), (at = t);
       show();
       scene.jump();

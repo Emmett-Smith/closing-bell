@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>The closing bell</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
   <body>
     <section id="stage">
@@ -36,10 +36,118 @@
         </div>
       </div>
     </section>
-    <main></main>
+    <main>
+      <section id="game">
+        <h2>Thirty seconds left. You call it.</h2>
+        <p>
+          These are real auctions from days the model had never seen, picked at random, with the names taken off. The line is the
+          stock's price against the average stock.
+        </p>
+        <div class="board">
+          <div id="gfig" class="chart"></div>
+          <div class="ask">
+            <b id="ground"></b>
+            <div id="gimb" aria-hidden="true"></div>
+            <p><span id="gimbt"></span> <span id="gtyp"></span></p>
+            <p id="gsay" role="status"></p>
+            <div class="calls">
+              <button id="gup">Beats it</button><button id="gdown">Lags it</button><button id="gnext" hidden>Next auction</button>
+            </div>
+          </div>
+        </div>
+        <dl class="tally">
+          <div><dt>You</dt><dd id="gyou"></dd><dd id="gyouc" class="cash"></dd></div>
+          <div><dt>The model</dt><dd id="gmodel"></dd><dd id="gmodelc" class="cash"></dd></div>
+        </dl>
+        <p class="note">The money is after paying the gap between the buying and selling price, before fees.</p>
+      </section>
+      <section>
+        <h2>It works in the last minute, and hardly before</h2>
+        <p>
+          The simplest forecast is that nothing changes: the price now is the closing price. This shows how much closer my model got.
+          It learned on nine days from 2019 to 2025. I locked it, wrote down what I expected, and only then opened six new days.
+        </p>
+        <div class="legend"><i class="y25"></i>December 2025 <i class="y26"></i>May and June 2026 <span>Thin lines are single days</span></div>
+        <div id="c1" class="chart"></div>
+        <p>
+          With 30 seconds left it was 12% closer, and better on all six days. It was weaker in 2026, and weakest on the last day.
+          Three days can't say whether that is a trend.
+        </p>
+      </section>
+      <section>
+        <h2>Don't trust the exchange's guess before 3:58</h2>
+        <p>
+          From 3:55 NASDAQ publishes its own estimate of the closing price. For its first two and a half minutes it missed by nearly six
+          times as much as the price already on the screen. Then it snapped into place. 3:58 is the last moment to send the auction
+          an order with a price limit, and in the half minute before it, new orders took up 34% to 53% of the shares still left over.
+        </p>
+        <div id="c2" class="chart"></div>
+        <p class="note">The middle stock's miss per $10,000, averaged over the six days. Press "The exchange's guess" at the top of the page to watch it. Order deadlines are from <a href="https://nasdaqtrader.com/content/productsservices/Trading/ClosingCrossfaq.pdf">NASDAQ's own guide</a>.</p>
+      </section>
+      <section>
+        <h2>When it says $7, it gets $7</h2>
+        <p>
+          At 3:59:30 I sorted each day's stocks into ten groups, from the biggest expected fall to the biggest expected rise. The
+          forecast sizes were right, not only the directions.
+        </p>
+        <div id="c3" class="chart"></div>
+        <p class="note">Large dots are the six-day average, small dots single days. Everything is measured against the typical stock.</p>
+      </section>
+      <section>
+        <h2>So why isn't this free money?</h2>
+        <p>
+          I took the fifth of stocks the model was surest about and pretended to trade them: buy or sell at 3:59:30, get out in the
+          auction. The move was there every day, about $7.50 per $10,000. Only $1.10 of it was the price really moving. The rest is
+          the auction landing on the buyers' or sellers' side of the gap, and you pay for that gap to get in.
+        </p>
+        <div class="legend"><i class="y25"></i>December 2025 <i class="y26"></i>May and June 2026 <span>Each dot is a day</span></div>
+        <div id="c4" class="chart"></div>
+        <p class="note">
+          Worked out after scoring, so treat it as an explanation and not a test. Fees are taken as 0.46¢ a share for both sides.
+          Real orders would also move the price.
+        </p>
+      </section>
+      <section id="pred">
+        <h2>What I said would happen</h2>
+        <table>
+          <thead><tr><th>Written before opening the six days</th><th>What happened</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>3:59:30: 7% to 15% closer than the current price, every day</td><td>12.2%, six of six days</td><td class="ok">Held</td></tr>
+            <tr><td>3:55:30: 1% to 5% closer, on at least five of six days</td><td>0.4%, four of six days</td><td class="no">Failed</td></tr>
+            <tr><td>Before 3:54 the gain is under 2%</td><td>0.9% at most</td><td class="ok">Held</td></tr>
+            <tr><td>A straight-line rule does about as well as the decision trees</td><td>It did better at 3:59:30, 13.5% to 9.0%</td><td class="no">Failed</td></tr>
+            <tr><td>Around 3:55 the exchange's guess is worse than the current price</td><td>Nearly six times worse</td><td class="ok">Held</td></tr>
+            <tr><td>At 3:55:30 its surest calls are right 60% to 70% of the time and worth at least the cost of getting in</td><td>59.6%, worth 0.7 of that cost</td><td class="no">Failed</td></tr>
+          </tbody>
+        </table>
+        <p>
+          The lesson I take: nine training days made 3:55 look better than it is. And the plain rule beat my fancier model. Just
+          betting on whichever side has more left over than the typical stock was right 74% of the time at 3:59:30. The model managed 69%.
+        </p>
+        <details><summary>The numbers for each day</summary><div class="wide"><table id="table"></table></div></details>
+      </section>
+      <section>
+        <h2>How it works</h2>
+        <div class="cols">
+          <div><h3>The auction</h3><p>NASDAQ sets each closing price in one big trade at 4:00. In the last ten minutes it announces how many shares have a partner and how many are left over.</p></div>
+          <div><h3>Starting in the middle</h3><p>A day of NASDAQ data is a compressed file of up to 18 GB. I wrote a decompressor that starts partway through and works out the missing history, so only the end is downloaded.</p></div>
+          <div><h3>The forecast</h3><p>Half is a straight-line rule on five numbers. Half is 150 small decision trees on thirty, written from scratch in C++. Each uses only what was public at that moment.</p></div>
+          <div><h3>What it leaves out</h3><p>Six days is few. Only NASDAQ stocks with a small gap and at least $500,000 in the auction count, about 860 a day. Other exchanges can move first.</p></div>
+        </div>
+      </section>
+      <footer>
+        Data: <a href="https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/">NASDAQ's public sample files</a>. This page holds only distances
+        from the close, not prices or orders. <a href="https://github.com/Emmett-Smith/closing-bell">Code, rules and results</a>. See also
+        <a href="https://emmett-smith.github.io/stand-in-line/web/">Stand in line</a>. <a href="https://threejs.org">three.js</a>
+        draws the beads. Built with AI assistance. Not trading advice.
+      </footer>
+    </main>
     <script src="three.js"></script>
-    <script src="days/2019-12-30.js"></script>
-    <script src="scene.js"></script>
-    <script src="app.js"></script>
+    <script src="scene.js?v=2"></script>
+    <script src="app.js?v=2"></script>
+    <script src="rounds.js?v=2"></script>
+    <script src="game.js?v=2"></script>
+    <script src="results.js?v=2"></script>
+    <script src="charts.js?v=2"></script>
   </body>
 </html>

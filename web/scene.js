@@ -165,9 +165,11 @@
         this.pins.setColorAt(i, c);
       }
       for (const m of [this.beads, this.pins]) (m.instanceMatrix.needsUpdate = true), (m.instanceColor.needsUpdate = true);
-      const d = this.dist * Math.max(1, 1.5 / this.wide);
+      const d = this.dist * Math.max(1, (this.wide < 1 ? 1.15 : 1.5) / this.wide);
+      this.s.fog.near = d + 4; // the fog keeps its distance when a narrow screen pushes the camera back
+      this.s.fog.far = d + 42;
       this.cam.position.set(d * Math.sin(this.yaw) * Math.cos(this.pitch), d * Math.sin(this.pitch), d * Math.cos(this.yaw) * Math.cos(this.pitch));
-      this.cam.lookAt(0, this.wide < 1 ? 1.5 : -0.9, 0);
+      this.cam.lookAt(0, this.wide < 1 ? 0.5 : -0.9, 0);
       this.r.render(this.s, this.cam);
     }
     screen(x, y, z) {
