@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The closing bell</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section id="stage">
+      <div id="view">
+        <canvas id="gl" aria-label="3D floor with one bead per stock. Height shows how far each stock is from the price it will close at."></canvas>
+        <div id="tags" aria-hidden="true"></div>
+      </div>
+      <header>
+        <h1>The closing bell</h1>
+        <p>Ten minutes to the close. Each bead is a stock, and the floor is the price it will close at. Can you tell where it lands?</p>
+        <p id="key"><i class="u"></i>too high, about to fall <i class="d"></i>too low, about to rise</p>
+      </header>
+      <aside id="ticket">
+        <div id="clock"></div>
+        <b id="miss"></b>
+        <div id="what" role="status"></div>
+        <canvas id="curve" width="424" height="132" aria-label="How the average miss shrinks towards the close"></canvas>
+      </aside>
+      <div id="foot">
+        <input type="range" id="scrub" min="0" max="606" step="1" aria-label="Time of day" />
+        <div class="ends"><span>3:50</span><span>3:55</span><span>4:00</span></div>
+        <div id="bar">
+          <button id="play">Pause</button>
+          <span class="seg" id="who" role="group" aria-label="Whose guess">
+            <button data-v="now" aria-pressed="true">Price right now</button><button data-v="near" aria-pressed="false">The exchange's guess</button><button data-v="model" aria-pressed="false">My model</button>
+          </span>
+          <select id="day" aria-label="Day"></select>
+          <label class="check"><input type="checkbox" id="sound" /> Ring the bell</label>
+        </div>
+      </div>
+    </section>
+    <main></main>
+    <script src="three.js"></script>
+    <script src="days/2019-12-30.js"></script>
+    <script src="scene.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

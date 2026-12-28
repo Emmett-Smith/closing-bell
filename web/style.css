@@ -1,0 +1,61 @@
+@font-face { font-family: Barlow; font-weight: 500; src: url(barlow-500.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; src: url(barlow-600.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 700; src: url(barlow-700.woff2) format("woff2"); }
+:root { --ink: #12342c; --soft: #4c665e; --cream: #f3e9cf; --up: #2c62b0; --down: #a65c00; --hot: #c3370f; }
+* { box-sizing: border-box; }
+html { background: var(--ink); }
+body { margin: 0; font: 500 17px/1.45 Barlow, "Arial Narrow", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+#stage { position: relative; height: 100vh; height: 100svh; min-height: 580px; overflow: hidden; color: var(--cream); }
+#view { position: absolute; inset: 0; overflow: hidden; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+#tags span { position: absolute; left: 0; top: 0; font-weight: 700; font-size: 15px; white-space: nowrap; pointer-events: none; text-shadow: 0 0 4px var(--ink), 0 0 4px var(--ink), 0 0 6px var(--ink); transition: opacity 0.3s; }
+header { position: absolute; left: 28px; top: 20px; max-width: 27rem; pointer-events: none; }
+h1 { font-size: 46px; line-height: 1; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.01em; }
+header p { margin: 0; font-size: 19px; line-height: 1.35; text-wrap: balance; }
+#key { margin-top: 12px; font-size: 16px; font-weight: 600; }
+#key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin: 0 6px 0 0; }
+#key .u { background: #86b6ff; }
+#key .d { background: #ff9a2e; margin-left: 14px; }
+#ticket { position: absolute; right: 28px; top: 22px; width: 248px; background: var(--cream); color: var(--ink); padding: 14px 18px 12px; }
+#clock { font-size: 24px; font-weight: 700; }
+#miss { display: block; font-size: 62px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; }
+#what { font-weight: 600; line-height: 1.25; min-height: 2.5em; }
+#curve { width: 100%; height: 66px; display: block; margin-top: 4px; }
+#foot { position: absolute; left: 28px; right: 28px; bottom: 22px; }
+#scrub { width: 100%; display: block; margin: 0; accent-color: var(--cream); height: 22px; }
+.ends { display: flex; justify-content: space-between; font-weight: 600; font-size: 15px; margin: 2px 0 14px; position: relative; }
+.ends span:nth-child(2) { position: absolute; left: 49.5%; transform: translateX(-50%); }
+#bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+button, select { font: 600 17px/1 Barlow, sans-serif; color: var(--ink); background: var(--cream); border: 0; padding: 12px 15px; border-radius: 4px; cursor: pointer; }
+select { padding: 11px 10px; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+main :focus-visible { outline-color: var(--ink); }
+#play { min-width: 5.4rem; background: var(--hot); color: #fff; }
+.seg { display: inline-flex; background: var(--cream); border-radius: 4px; overflow: hidden; }
+.seg button { border-radius: 0; }
+.seg button[aria-pressed="true"] { background: #fff; box-shadow: inset 0 -4px var(--hot); }
+.check { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; font-size: 16px; }
+input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--hot); }
+[hidden] { display: none !important; }
+main { background: #fff; padding: 72px 28px 40px; }
+main section { max-width: 940px; margin: 0 auto 88px; }
+h2 { font-size: 36px; line-height: 1.08; margin: 0 0 12px; font-weight: 700; letter-spacing: -0.005em; text-wrap: balance; }
+h3 { font-size: 21px; margin: 0 0 4px; }
+main p { max-width: 41rem; margin: 0 0 16px; font-size: 19px; }
+main .note { color: var(--soft); font-size: 16px; }
+a { color: var(--up); }
+.chart svg { width: 100%; display: block; overflow: visible; }
+@media (max-width: 760px) {
+  header { left: 16px; right: 16px; top: 14px; }
+  h1 { font-size: 36px; }
+  header p { font-size: 17px; }
+  #ticket { left: 16px; right: 16px; width: auto; top: 118px; padding: 8px 14px; display: grid; grid-template-columns: auto 1fr; gap: 0 14px; align-items: center; }
+  #clock { grid-column: 1; }
+  #miss { font-size: 40px; grid-column: 1; }
+  #what { grid-column: 2; grid-row: 1; min-height: 0; font-size: 15px; }
+  #curve { grid-column: 2; grid-row: 2; height: 46px; }
+  #foot { left: 16px; right: 16px; bottom: 14px; }
+  .seg button { padding: 12px 10px; font-size: 15px; }
+  main { padding: 48px 16px 32px; }
+  h2 { font-size: 29px; }
+}
