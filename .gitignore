@@ -1,0 +1,7 @@
+raw/
+*.o
+__pycache__/
+engine/grab
+tests/grab_test
+LINKEDIN.md
+NOTES.md
